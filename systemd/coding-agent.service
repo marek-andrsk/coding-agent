@@ -1,0 +1,18 @@
+[Unit]
+Description=Coding Agent: Linear tickets → headless Claude Code
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/.coding-agent/app
+# Skript start bez pnpm: pnpm SIGTERM do node nepřepošle.
+ExecStart=/usr/bin/node --env-file-if-exists=%h/.coding-agent/env --import tsx src/main.ts run
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# SIGTERM jen agentovi: běhy claude přeruší sám a po startu na ně naváže. Zbytek dostane SIGKILL až po jeho skončení.
+KillMode=mixed
+TimeoutStopSec=90
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

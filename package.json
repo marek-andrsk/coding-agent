@@ -1,0 +1,29 @@
+{
+  "name": "coding-agent",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Linear tickets to headless Claude Code sessions: planning, implementation, review and commit with a human in the loop",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=$HOME/.coding-agent/env --import tsx src/main.ts run",
+    "once": "node --env-file-if-exists=$HOME/.coding-agent/env --import tsx src/main.ts once",
+    "status": "node --env-file-if-exists=$HOME/.coding-agent/env --import tsx src/main.ts status",
+    "check": "node --env-file-if-exists=$HOME/.coding-agent/env --import tsx src/main.ts check",
+    "job": "node --env-file-if-exists=$HOME/.coding-agent/env --import tsx src/main.ts job",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "croner": "^9.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.23.12",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "pnpm@12.8.1+sha512.f64ba907507f5ceafe06c8d38e6052d0179444580ec1279ddd5bfc11cb48aa8a2644b66598e07e761da84872a9fc57d5f902b87fa49d024198d558612aabbe45"
+}

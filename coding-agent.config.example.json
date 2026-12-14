@@ -1,0 +1,35 @@
+{
+  "team": "TEAM",
+  "human": "you@example.com",
+  "limits": { "analysis": 3, "development": 3 },
+  "pollSeconds": 60,
+  "selfUpdate": false,
+  "claude": { "bin": "claude", "autoUpdate": false },
+  "review": { "enabled": true, "level": "medium", "maxRounds": 5 },
+  "states": {
+    "triage": "Triage …",
+    "planning": "Plánování",
+    "needsHuman": "Potřebuje člověka",
+    "todo": "Pracuj …",
+    "implementing": "Implementace",
+    "needsTesting": "Kontrola člověkem",
+    "commitPush": "Commit & push …",
+    "done": "Done"
+  },
+  "projects": [
+    {
+      "linearProject": "Example",
+      "repo": "~/code/example",
+      "instructions": "TypeScript monorepo managed with pnpm. Run `pnpm typecheck` and `pnpm test` before handing work back."
+    }
+  ],
+  "jobs": [
+    {
+      "name": "weekly-report",
+      "cron": "0 8 * * 1",
+      "project": "Example",
+      "promptFile": "prompts/weekly-report.md",
+      "issueTitle": "Weekly report {{week}}"
+    }
+  ]
+}

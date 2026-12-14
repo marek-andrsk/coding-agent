@@ -1,0 +1,8 @@
+node_modules
+.env
+.env.*
+!.env.example
+coding-agent.config.json
+prompts/local/
+.coding-agent/
+*.log
